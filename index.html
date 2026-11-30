@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELETRO SHOCK - Assistência Técnica | Ventiladores, Micro-ondas, Lavadoras e Elétrica</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Configuração de Cores e Fontes no Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            850: '#141417',
+                            900: '#0D0D10',
+                            950: '#050507',
+                        },
+                        electric: {
+                            400: '#FACC15',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'electric-glow': '0 0 28px -4px rgba(250, 204, 21, 0.35)',
+                        'electric-soft': '0 0 18px -2px rgba(245, 158, 11, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-electric-400 selection:text-obsidian-950">
+
+    <!-- ================= NAVBAR / CABEÇALHO ================= -->
+    <header class="sticky top-0 z-50 bg-obsidian-950/95 backdrop-blur-md border-b border-electric-400/20 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 sm:h-24">
+                <!-- Logo Oficial com GIF Animado + Fallback Elegante -->
+                <div class="flex items-center space-x-3.5">
+                    <a href="#inicio" class="flex items-center space-x-3.5 group">
+                        <div class="relative w-24 sm:w-28 h-14 sm:h-16 rounded-xl bg-black border border-electric-400/40 overflow-hidden shadow-electric-soft group-hover:border-electric-400 group-hover:scale-105 transition-all flex items-center justify-center shrink-0">
+                            <img src="Gatinho Liga o Letreiro Eletro Shock_2.gif"
+                                 alt="Logo Animada ELETRO SHOCK - Gatinho ligando o letreiro"
+                                 class="logo-eletro-shock w-full h-full object-cover"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <!-- Fallback caso o arquivo GIF externo não seja encontrado no diretório -->
+                            <div class="logo-fallback hidden w-full h-full bg-obsidian-900 flex items-center justify-center text-electric-400 gap-1.5 px-2">
+                                <i class="fa-solid fa-cat text-xl"></i>
+                                <i class="fa-solid fa-bolt text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-white font-black text-lg sm:text-xl tracking-tight leading-none">
+                                ELETRO <span class="text-electric-400">SHOCK</span>
+                            </span>
+                            <span class="text-slate-300 text-[11px] sm:text-xs font-semibold tracking-wider uppercase mt-1">
+                                Assistência Técnica
+                            </span>
+                        </div>
+                    </a>
+                    <!-- Seletor discreto para carregar o GIF localmente -->
+                    <label for="input-logo-gif" title="Carregar arquivo GIF da logo localmente"
+                           class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian-900/90 hover:bg-obsidian-850 border border-slate-800 hover:border-electric-400/50 text-[11px] font-medium text-slate-400 hover:text-electric-400 cursor-pointer transition-colors">
+                        <i class="fa-regular fa-image"></i>
+                        <span>GIF</span>
+                    </label>
+                    <input type="file" id="input-logo-gif" accept="image/gif,image/*" class="hidden" onchange="carregarLogoLocal(event)">
+                </div>
+
+                <!-- Links Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#inicio" class="text-slate-200 hover:text-electric-400 font-medium text-sm transition-colors">Início</a>
+                    <a href="#servicos" class="text-slate-200 hover:text-electric-400 font-medium text-sm transition-colors">Especialidades</a>
+                    <a href="#diferenciais" class="text-slate-200 hover:text-electric-400 font-medium text-sm transition-colors">Diferenciais</a>
+                    <a href="#faq" class="text-slate-200 hover:text-electric-400 font-medium text-sm transition-colors">Dúvidas (FAQ)</a>
+                    <a href="#orcamento" class="text-slate-200 hover:text-electric-400 font-medium text-sm transition-colors">Orçamento</a>
+                </nav>
+
+                <!-- Botão WhatsApp Desktop + Menu Mobile -->
+                <div class="flex items-center space-x-3">
+                    <a href="https://wa.me/5591980980109?text=Olá!%20Vim%20pelo%20site%20da%20ELETRO%20SHOCK%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition-all hover:shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp Rápido</span>
+                    </a>
+
+                    <!-- Botão Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu"
+                            class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:text-electric-400 hover:bg-obsidian-850 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900 border-t border-electric-400/20 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-obsidian-850 hover:text-electric-400">Início</a>
+            <a href="#servicos" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-obsidian-850 hover:text-electric-400">Especialidades</a>
+            <a href="#diferenciais" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-obsidian-850 hover:text-electric-400">Diferenciais</a>
+            <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-obsidian-850 hover:text-electric-400">Dúvidas Frequentes</a>
+            <a href="#orcamento" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-obsidian-850 hover:text-electric-400">Solicitar Orçamento</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5591980980109?text=Olá!%20Preciso%20de%20assistência%20técnica%20da%20ELETRO%20SHOCK." target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl shadow-md">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Chamar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SEÇÃO HERO (DESTAQUE) ================= -->
+    <section id="inicio" class="relative bg-obsidian-950 text-white overflow-hidden border-b border-electric-400/15">
+        <!-- Iluminação Ambiente Dourada e Azul Tecnológico -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-28 right-10 w-96 h-96 rounded-full bg-electric-400/15 blur-3xl"></div>
+            <div class="absolute bottom-0 -left-16 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Título, Escopo Claro e os Dois Botões Principais -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-900 border border-electric-400/40 text-electric-400 text-xs sm:text-sm font-bold tracking-wide shadow-electric-soft">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Especialistas em Reparos e Elétrica</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                        Assistência Técnica Especializada <span class="text-electric-400">ELETRO SHOCK</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Trabalhamos exclusivamente com manutenção de <strong class="text-white font-bold">Ventiladores</strong>, <strong class="text-white font-bold">Micro-ondas</strong> e <strong class="text-white font-bold">Máquinas de Lavar Roupa</strong>, além de serviços completos de <strong class="text-electric-400 font-bold">Instalações Elétricas</strong> residenciais e comerciais.
+                    </p>
+
+                    <!-- DOIS BOTÕES DE DESTAQUE PRINCIPAIS -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
+                        <!-- Botão 1: Manutenção de Eletrodomésticos -->
+                        <button type="button" onclick="selecionarServico('eletrodomesticos')"
+                                class="group flex items-center justify-center gap-3 bg-electric-400 hover:bg-electric-500 text-obsidian-950 font-extrabold text-base px-6 py-4 rounded-2xl shadow-electric-glow transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <div class="w-9 h-9 rounded-xl bg-obsidian-950/15 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                            </div>
+                            <span>Manutenção de Eletrodomésticos</span>
+                            <i class="fa-solid fa-arrow-right text-sm opacity-80 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+
+                        <!-- Botão 2: Instalação Elétrica -->
+                        <button type="button" onclick="selecionarServico('eletrica')"
+                                class="group flex items-center justify-center gap-3 bg-obsidian-900 hover:bg-obsidian-850 text-white border-2 border-electric-400/70 hover:border-electric-400 font-extrabold text-base px-6 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <div class="w-9 h-9 rounded-xl bg-electric-400/20 text-electric-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                            <span>Instalação Elétrica</span>
+                            <i class="fa-solid fa-arrow-right text-sm text-electric-400 opacity-80 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Selos de Atendimento Exclusivo -->
+                    <div class="pt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-slate-800/90 text-left">
+                        <div class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3 flex items-center gap-2.5">
+                            <i class="fa-solid fa-fan text-electric-400 text-lg"></i>
+                            <span class="text-xs font-bold text-slate-200">Ventiladores</span>
+                        </div>
+                        <div class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3 flex items-center gap-2.5">
+                            <i class="fa-solid fa-wave-square text-electric-400 text-lg"></i>
+                            <span class="text-xs font-bold text-slate-200">Micro-ondas</span>
+                        </div>
+                        <div class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3 flex items-center gap-2.5">
+                            <i class="fa-solid fa-soap text-electric-400 text-lg"></i>
+                            <span class="text-xs font-bold text-slate-200">Máq. de Lavar</span>
+                        </div>
+                        <div class="bg-obsidian-900/90 border border-slate-800 rounded-xl p-3 flex items-center gap-2.5">
+                            <i class="fa-solid fa-plug-circle-bolt text-sky-400 text-lg"></i>
+                            <span class="text-xs font-bold text-slate-200">Elétrica Geral</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Letreiro Oficial Animado (GIF) Integrado ao Fundo Preto -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl bg-black border-2 border-electric-400/40 shadow-electric-glow overflow-hidden p-2 sm:p-3">
+                        <!-- Barra Superior Estilo Painel Técnico -->
+                        <div class="flex items-center justify-between px-3 py-2 bg-obsidian-950/90 rounded-t-2xl border-b border-electric-400/20">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-electric-400 animate-ping"></span>
+                                <span class="text-xs font-bold text-electric-400 tracking-wider uppercase">Energia &amp; Precisão</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label for="input-logo-gif" title="Selecionar Gatinho Liga o Letreiro Eletro Shock_2.gif do computador"
+                                       class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-electric-400 cursor-pointer transition-colors">
+                                    <i class="fa-solid fa-upload text-[10px]"></i>
+                                    <span>Carregar GIF</span>
+                                </label>
+                                <span class="text-[11px] font-semibold text-slate-400">Garantia de 90 Dias</span>
+                            </div>
+                        </div>
+
+                        <!-- Container do GIF Oficial -->
+                        <div class="relative bg-black rounded-b-2xl overflow-hidden flex items-center justify-center aspect-video">
+                            <img src="Gatinho Liga o Letreiro Eletro Shock_2.gif"
+                                 alt="Gatinho Liga o Letreiro Eletro Shock - Identidade Visual Oficial"
+                                 class="logo-eletro-shock w-full h-full object-contain"
+                                 onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');">
+
+                            <!-- Fallback Visual caso o GIF não carregue -->
+                            <div id="hero-logo-fallback" class="logo-fallback hidden w-full h-full bg-obsidian-950 flex flex-col items-center justify-center p-8 text-center">
+                                <div class="w-20 h-20 rounded-2xl bg-electric-400/15 border border-electric-400 text-electric-400 flex items-center justify-center mb-4 shadow-electric-glow">
+                                    <i class="fa-solid fa-bolt text-4xl"></i>
+                                </div>
+                                <h2 class="text-3xl font-black tracking-tight text-white">ELETRO <span class="text-electric-400">SHOCK</span></h2>
+                                <p class="text-slate-400 text-sm mt-1">Assistência Técnica &amp; Instalações Elétricas</p>
+                            </div>
+
+                            <!-- Degradê sutil nas bordas inferiores para integração perfeita -->
+                            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO DE ESPECIALIDADES (ESCOPO EXCLUSIVO) ================= -->
+    <section id="servicos" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-obsidian-950 bg-electric-400/35 font-extrabold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full">
+                    Atendimento Especializado
+                </span>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-black text-obsidian-950 tracking-tight">
+                    O Que Nós Consertamos e Instalamos
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Foco total em qualidade: realizamos manutenção exclusivamente nos <strong>3 eletrodomésticos abaixo</strong> e executamos <strong>instalações elétricas</strong> com norma técnica.
+                </p>
+            </div>
+
+            <!-- 3 Cards dos Eletrodomésticos Exclusivos -->
+            <div class="mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-obsidian-950 text-electric-400 flex items-center justify-center">
+                            <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-obsidian-950">Manutenção de Eletrodomésticos</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">Atendimento exclusivo para Ventiladores, Micro-ondas e Máquinas de Lavar Roupa</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="selecionarServico('eletrodomesticos')"
+                            class="inline-flex items-center justify-center gap-2 bg-electric-400 hover:bg-electric-500 text-obsidian-950 font-bold text-sm px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer">
+                        <i class="fa-solid fa-wrench"></i>
+                        <span>Orçar Manutenção de Aparelho</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Card 1: Ventiladores -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200/90 hover:border-electric-400 transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform shadow-md">
+                                <i class="fa-solid fa-fan text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-extrabold text-obsidian-950">Ventiladores</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Modelos de mesa, coluna, parede e teto de todas as marcas.
+                            </p>
+                            <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Troca de capacitor e fusível térmico</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Substituição de buchas, eixo e rolamentos</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Reparo de oscilação, chave e cabo de força</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Lubrificação completa e balanceamento</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selecionarAparelhoDireto('Ventilador (Mesa, Coluna, Parede ou Teto)')"
+                                class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-electric-400 text-obsidian-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Reparo de Ventilador</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2: Micro-ondas -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200/90 hover:border-electric-400 transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform shadow-md">
+                                <i class="fa-solid fa-wave-square text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-extrabold text-obsidian-950">Micro-ondas</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Diagnóstico técnico seguro com testes de alta tensão e vedação.
+                            </p>
+                            <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Liga mas não esquenta (Magnetron / Diodo)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Troca de membrana, painel e display</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Reparo de prato que não gira e chaves de porta</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Eliminação de faíscas internas (placa mica)</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selecionarAparelhoDireto('Micro-ondas')"
+                                class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-electric-400 text-obsidian-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Reparo de Micro-ondas</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Máquinas de Lavar Roupa -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200/90 hover:border-electric-400 transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform shadow-md">
+                                <i class="fa-solid fa-soap text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-extrabold text-obsidian-950">Máquinas de Lavar Roupa</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Atendimento em domicílio para lavadoras automáticas e tanquinhos.
+                            </p>
+                            <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Não centrifuga ou não solta a água (electrobomba)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Troca de placa eletrônica, pressostato e válvulas</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Revisão mecânica, câmbio, rolamentos e correia</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-electric-600"></i> Limpeza técnica e nivelamento</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selecionarAparelhoDireto('Máquina de Lavar Roupa')"
+                                class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-electric-400 text-obsidian-950 font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Reparo de Lavadora</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco Destacado: Instalações Elétricas -->
+            <div class="mt-14 bg-obsidian-950 text-white rounded-3xl shadow-2xl border border-electric-400/30 overflow-hidden">
+                <div class="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric-400/15 text-electric-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                            <span>Residencial &amp; Comercial</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black">
+                            Instalações Elétricas Completas e Seguras
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Executamos instalações e reparos elétricos seguindo rigorosamente as normas técnicas (NBR 5410) para proteger sua família e seus equipamentos contra sobrecargas e curtos-circuitos.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                            <div class="flex items-start gap-3 bg-obsidian-900 p-3.5 rounded-2xl border border-slate-800">
+                                <i class="fa-solid fa-fan text-electric-400 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Ventiladores de Teto</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Instalação completa com controle de parede ou remoto.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-obsidian-900 p-3.5 rounded-2xl border border-slate-800">
+                                <i class="fa-solid fa-plug text-electric-400 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Tomadas Exclusivas 20A</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Circuito dedicado para micro-ondas e máquinas de lavar.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-obsidian-900 p-3.5 rounded-2xl border border-slate-800">
+                                <i class="fa-solid fa-server text-sky-400 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Quadros de Disjuntores</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Montagem, troca de disjuntores, DR, DPS e organização.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 bg-obsidian-900 p-3.5 rounded-2xl border border-slate-800">
+                                <i class="fa-solid fa-shower text-sky-400 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Chuveiros &amp; Iluminação LED</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Fiação dimensionada, lustres, refletores e revisão geral.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col justify-center bg-obsidian-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-electric-400 text-obsidian-950 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bolt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-lg text-white">Precisa de um Eletricista?</h4>
+                                <p class="text-xs text-slate-400">Atendimento rápido e orçamento claro</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            Evite adaptações perigosas e aquecimento nos fios. Solicite agora uma visita técnica para instalação elétrica.
+                        </p>
+                        <button type="button" onclick="selecionarServico('eletrica')"
+                                class="w-full flex items-center justify-center gap-2.5 bg-electric-400 hover:bg-electric-500 text-obsidian-950 font-extrabold py-4 px-6 rounded-2xl shadow-electric-glow transition-all cursor-pointer">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Solicitar Instalação Elétrica</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO DE DIFERENCIAIS ================= -->
+    <section id="diferenciais" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-obsidian-950 bg-slate-100 font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                    Por que escolher a ELETRO SHOCK?
+                </span>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-black text-obsidian-950 tracking-tight">
+                    Confiança, Segurança e Especialização
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Diferencial 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-electric-400 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-bullseye text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian-950">Foco Especializado</h3>
+                    <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                        Dominamos cada detalhe técnico de ventiladores, micro-ondas, lavadoras e redes elétricas residenciais.
+                    </p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-electric-400 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian-950">Garantia de 90 Dias</h3>
+                    <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                        Todos os serviços de manutenção e instalação elétrica possuem garantia de 90 dias por escrito.
+                    </p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-electric-400 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian-950">Diagnóstico Transparente</h3>
+                    <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                        Explicamos claramente o defeito encontrado e apresentamos o orçamento antes de realizar qualquer troca.
+                    </p>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-electric-400 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-electric-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian-950">Agilidade no Atendimento</h3>
+                    <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+                        Peças de reposição mais comuns sempre à mão para devolver seu eletrodoméstico funcionando rápido.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FORMULÁRIO INTERATIVO DE ORÇAMENTO ================= -->
+    <section id="orcamento" class="py-16 sm:py-24 bg-obsidian-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[36rem] h-72 rounded-full bg-electric-400/10 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <span class="bg-electric-400/20 text-electric-400 font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full">
+                    Orçamento Rápido
+                </span>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-black tracking-tight">
+                    Solicite Seu Atendimento Agora
+                </h2>
+                <p class="mt-3 text-slate-300 text-base sm:text-lg">
+                    Escolha entre <strong>Manutenção de Eletrodomésticos</strong> (Ventilador, Micro-ondas ou Máquina de Lavar) ou <strong>Instalação Elétrica</strong>.
+                </p>
+            </div>
+
+            <!-- Card do Formulário -->
+            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200">
+                <!-- Seletor de Categoria (Abas Interativas) -->
+                <div class="mb-8">
+                    <label class="block text-sm font-extrabold text-obsidian-950 mb-3">1. Selecione a Categoria do Serviço:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="tab-eletro" onclick="alternarCategoria('eletrodomesticos')"
+                                class="flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-electric-400 bg-electric-400/20 text-obsidian-950 font-extrabold transition-all cursor-pointer">
+                            <i class="fa-solid fa-screwdriver-wrench text-lg text-obsidian-950"></i>
+                            <span>Manutenção de Eletrodomésticos</span>
+                        </button>
+
+                        <button type="button" id="tab-eletrica" onclick="alternarCategoria('eletrica')"
+                                class="flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-bolt text-lg text-slate-500"></i>
+                            <span>Instalação Elétrica</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulário -->
+                <form id="form-orcamento" class="space-y-6">
+                    <input type="hidden" id="categoria-selecionada" value="Manutenção de Eletrodomésticos">
+
+                    <!-- Escolha Específica (Dinâmica conforme categoria) -->
+                    <div>
+                        <label for="tipo-especifico" id="label-especifico" class="block text-sm font-extrabold text-obsidian-950 mb-2">
+                            2. Qual aparelho precisa de manutenção? (Atendimento exclusivo)
+                        </label>
+                        <select id="tipo-especifico" required onchange="atualizarSugestoesRapidas()"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-obsidian-950 font-semibold focus:border-obsidian-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric-400">
+                            <!-- Opções preenchidas via JS -->
+                        </select>
+                    </div>
+
+                    <!-- Botões de Clique Rápido para Defeitos / Serviços Comuns -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            Sugestões rápidas (clique para preencher a descrição):
+                        </span>
+                        <div id="container-sugestoes" class="flex flex-wrap gap-2">
+                            <!-- Chips gerados via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Nome e Telefone -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="cliente-nome" class="block text-sm font-extrabold text-obsidian-950 mb-2">
+                                Seu Nome Completo *
+                            </label>
+                            <input type="text" id="cliente-nome" required placeholder="Ex: Maria Oliveira"
+                                   class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 focus:border-obsidian-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric-400">
+                        </div>
+
+                        <div>
+                            <label for="cliente-whatsapp" class="block text-sm font-extrabold text-obsidian-950 mb-2">
+                                Telefone / WhatsApp *
+                            </label>
+                            <input type="tel" id="cliente-whatsapp" required placeholder="Ex: (91) 9 8098-0109"
+                                   class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 focus:border-obsidian-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric-400">
+                        </div>
+                    </div>
+
+                    <!-- Bairro / Endereço -->
+                    <div>
+                        <label for="cliente-endereco" class="block text-sm font-extrabold text-obsidian-950 mb-2">
+                            Bairro / Cidade *
+                        </label>
+                        <input type="text" id="cliente-endereco" required placeholder="Ex: Cidade Nova, Ananindeua - PA"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 focus:border-obsidian-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric-400">
+                    </div>
+
+                    <!-- Descrição do Problema -->
+                    <div>
+                        <label for="cliente-descricao" class="block text-sm font-extrabold text-obsidian-950 mb-2">
+                            Descreva o defeito ou o serviço elétrico desejado *
+                        </label>
+                        <textarea id="cliente-descricao" rows="3" required placeholder="Ex: O micro-ondas liga a luz e gira o prato, mas não esquenta os alimentos..."
+                                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-800 focus:border-obsidian-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-electric-400"></textarea>
+                    </div>
+
+                    <!-- Botões de Envio -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button type="submit"
+                                class="flex-1 flex items-center justify-center gap-2 bg-obsidian-950 hover:bg-obsidian-850 text-electric-400 font-extrabold text-base py-4 px-6 rounded-2xl shadow-lg transition-all cursor-pointer">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Gerar Resumo na Tela</span>
+                        </button>
+
+                        <button type="button" onclick="enviarDiretoWhatsApp()"
+                                class="flex-1 flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base py-4 px-6 rounded-2xl shadow-lg transition-all cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Enviar Direto no WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Feedback Visual / Resumo da Solicitação (Oculto inicialmente) -->
+                <div id="resultado-orcamento" class="hidden mt-8 p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-500/40 space-y-4">
+                    <div class="flex items-center gap-3 text-emerald-900">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-check text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-lg">Resumo do Orçamento Gerado!</h3>
+                            <p class="text-sm text-emerald-700">Envie agora mesmo pelo WhatsApp ou copie os dados abaixo.</p>
+                        </div>
+                    </div>
+
+                    <div id="resumo-texto" class="bg-white p-4 rounded-xl border border-emerald-200 text-sm text-slate-700 space-y-1.5 font-medium">
+                        <!-- Preenchido via JavaScript -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a id="link-whatsapp-resumo" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Enviar para o WhatsApp da ELETRO SHOCK</span>
+                        </a>
+                        <button type="button" onclick="copiarResumo()"
+                                class="flex items-center justify-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-4 rounded-xl text-sm transition-colors cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="btn-copiar-texto">Copiar Resumo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PERGUNTAS FREQUENTES (FAQ) ================= -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-obsidian-950 bg-electric-400/35 font-extrabold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full">
+                    Tire Suas Dúvidas
+                </span>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-black text-obsidian-950 tracking-tight">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-extrabold text-obsidian-950 text-base sm:text-lg flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-electric-500"></i>
+                        <span>Quais eletrodomésticos a ELETRO SHOCK conserta?</span>
+                    </h3>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Trabalhamos <strong>exclusivamente</strong> com a manutenção de <strong>Ventiladores</strong> (mesa, coluna, parede e teto), <strong>Micro-ondas</strong> e <strong>Máquinas de Lavar Roupa</strong>. Não realizamos reparos em geladeiras, TVs ou outros aparelhos para manter nossa especialização e agilidade nesses equipamentos.
+                    </p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-extrabold text-obsidian-950 text-base sm:text-lg flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-electric-500"></i>
+                        <span>Vocês atendem em domicílio?</span>
+                    </h3>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Sim! Para <strong>Máquinas de Lavar Roupa</strong> e todos os serviços de <strong>Instalação Elétrica</strong> (ventiladores de teto, tomadas 20A, chuveiros, disjuntores e iluminação), realizamos visita técnica diretamente na sua residência ou empresa. Ventiladores portáteis e micro-ondas podem ser avaliados na bancada ou agendados para retirada/entrega.
+                    </p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="font-extrabold text-obsidian-950 text-base sm:text-lg flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-question text-electric-500"></i>
+                        <span>Qual é o prazo de garantia dos serviços?</span>
+                    </h3>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Todos os consertos e instalações elétricas executados pela <strong>ELETRO SHOCK</strong> contam com <strong>garantia de 90 dias</strong> sobre a mão de obra e as peças substituídas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RODAPÉ COMPLETO ================= -->
+    <footer id="contato" class="bg-obsidian-950 text-slate-300 pt-16 pb-10 border-t border-electric-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Coluna 1: Marca com GIF Oficial -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-24 h-14 rounded-xl bg-black border border-electric-400/40 overflow-hidden shadow-electric-soft flex items-center justify-center shrink-0">
+                            <img src="Gatinho Liga o Letreiro Eletro Shock_2.gif"
+                                 alt="Logo ELETRO SHOCK"
+                                 class="logo-eletro-shock w-full h-full object-cover"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="logo-fallback hidden w-full h-full bg-obsidian-900 flex items-center justify-center text-electric-400">
+                                <i class="fa-solid fa-bolt text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-white font-black text-lg leading-none">
+                                ELETRO <span class="text-electric-400">SHOCK</span>
+                            </span>
+                            <span class="text-slate-400 text-xs uppercase mt-1">Assistência Técnica</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Especialistas em manutenção de Ventiladores, Micro-ondas, Máquinas de Lavar Roupa e Instalações Elétricas seguras.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Especialidades -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Nossos Serviços</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#orcamento" onclick="selecionarAparelhoDireto('Ventilador (Mesa, Coluna, Parede ou Teto)')" class="hover:text-electric-400 transition-colors">Conserto de Ventiladores</a></li>
+                        <li><a href="#orcamento" onclick="selecionarAparelhoDireto('Micro-ondas')" class="hover:text-electric-400 transition-colors">Conserto de Micro-ondas</a></li>
+                        <li><a href="#orcamento" onclick="selecionarAparelhoDireto('Máquina de Lavar Roupa')" class="hover:text-electric-400 transition-colors">Conserto de Máquinas de Lavar</a></li>
+                        <li><a href="#orcamento" onclick="selecionarServico('eletrica')" class="hover:text-electric-400 transition-colors">Instalações Elétricas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Fale Conosco</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg w-5"></i>
+                            <a href="https://wa.me/5591980980109?text=Olá!%20Vim%20pelo%20site%20da%20ELETRO%20SHOCK%20e%20gostaria%20de%20mais%20informações." target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-medium">
+                                (91) 9 8098-0109
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-electric-400 w-5 shrink-0"></i>
+                            <a href="mailto:eletroshock.assistencia@gmail.com" class="hover:text-electric-400 transition-colors break-all">
+                                eletroshock.assistencia@gmail.com
+                            </a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-electric-400 w-5 mt-1"></i>
+                            <span>Ananindeua, Belém e Região Metropolitana</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Horário -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Horário de Atendimento</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between">
+                            <span>Segunda a Sexta:</span>
+                            <span class="text-white font-medium">08:00 às 18:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sábado:</span>
+                            <span class="text-white font-medium">08:00 às 14:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Garantia Técnica:</span>
+                            <span class="text-electric-400 font-bold">90 Dias</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; <span id="ano-atual"></span> ELETRO SHOCK - Assistência Técnica. Todos os direitos reservados.</p>
+                <p>Ventiladores &bull; Micro-ondas &bull; Máquinas de Lavar &bull; Instalações Elétricas</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+    <a href="https://wa.me/5591980980109?text=Olá!%20Vim%20pelo%20site%20da%20ELETRO%20SHOCK%20e%20gostaria%20de%20um%20orçamento."
+       target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- ================= TOAST DE NOTIFICAÇÃO (SUBSTITUI ALERT) ================= -->
+    <div id="toast-aviso" class="fixed top-24 right-4 z-50 hidden max-w-sm bg-obsidian-950 text-white border border-electric-400 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-bolt text-electric-400 text-lg"></i>
+        <span id="toast-mensagem" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- ================= SCRIPTS INTERATIVOS ================= -->
+    <script>
+        // Número de WhatsApp da empresa
+        const WHATSAPP_EMPRESA = "5591980980109";
+        const STORAGE_LOGO_KEY = "eletro_shock_logo_gif_v2";
+
+        // Aplica uma fonte de imagem (Data URL ou caminho) em todas as logos da página
+        function aplicarLogoEmTodoSite(srcImagem) {
+            document.querySelectorAll(".logo-eletro-shock").forEach(img => {
+                img.src = srcImagem;
+                img.style.display = "";
+            });
+            document.querySelectorAll(".logo-fallback").forEach(fb => {
+                fb.classList.add("hidden");
+            });
+        }
+
+        // Restaura logo salva localmente caso o usuário tenha carregado o GIF anteriormente
+        try {
+            const logoSalva = localStorage.getItem(STORAGE_LOGO_KEY);
+            if (logoSalva) {
+                aplicarLogoEmTodoSite(logoSalva);
+            }
+        } catch (err) {
+            console.warn("Não foi possível acessar o armazenamento local para a logo.", err);
+        }
+
+        // Carrega arquivo GIF localmente via FileReader e salva no navegador
+        function carregarLogoLocal(event) {
+            const arquivo = event.target.files && event.target.files[0];
+            if (!arquivo) return;
+
+            const leitor = new FileReader();
+            leitor.onload = function(e) {
+                const dataUrl = e.target.result;
+                aplicarLogoEmTodoSite(dataUrl);
+                try {
+                    localStorage.setItem(STORAGE_LOGO_KEY, dataUrl);
+                } catch (err) {
+                    console.warn("GIF muito grande para salvar no localStorage, aplicado apenas nesta sessão.", err);
+                }
+                mostrarToast("Logo animada aplicada com sucesso!");
+            };
+            leitor.readAsDataURL(arquivo);
+        }
+
+        // Listas exclusivas de opções conforme o escopo da ELETRO SHOCK
+        const opcoesServicos = {
+            eletrodomesticos: [
+                "Ventilador (Mesa, Coluna, Parede ou Teto)",
+                "Micro-ondas",
+                "Máquina de Lavar Roupa"
+            ],
+            eletrica: [
+                "Instalação de Ventilador de Teto",
+                "Tomada Exclusiva 20A (Micro-ondas / Lavadora)",
+                "Quadro de Disjuntores / Troca de Disjuntor",
+                "Instalação ou Troca de Chuveiro Elétrico",
+                "Iluminação LED, Lustres e Refletores",
+                "Revisão Elétrica / Curto-Circuito / Tomadas",
+                "Outro Serviço de Instalação Elétrica"
+            ]
+        };
+
+        // Sugestões rápidas de defeitos/serviços por item selecionado
+        const sugestoesPorItem = {
+            "Ventilador (Mesa, Coluna, Parede ou Teto)": [
+                "Não liga / Motor fazendo zumbido",
+                "Girando muito devagar",
+                "Não está oscilando para os lados",
+                "Fazendo barulho / trepidando"
+            ],
+            "Micro-ondas": [
+                "Liga mas não esquenta",
+                "Painel / botões não funcionam",
+                "Saindo faísca por dentro",
+                "Prato não gira / Não liga nada"
+            ],
+            "Máquina de Lavar Roupa": [
+                "Não centrifuga / Não solta água",
+                "Não liga / Painel piscando",
+                "Fazendo barulho forte ao bater",
+                "Vazando água ou não entra água"
+            ],
+            "default_eletrica": [
+                "Instalar ventilador de teto novo",
+                "Criar tomada 20A com fio reforçado",
+                "Disjuntor desarmando / curto-circuito",
+                "Instalar chuveiro elétrico ou luminárias"
+            ]
+        };
+
+        // Atualiza o ano atual no rodapé
+        document.getElementById("ano-atual").textContent = new Date().getFullYear();
+
+        // Controle do Menu Mobile
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            if (mobileMenu.classList.contains("hidden")) {
+                menuIcon.classList.remove("fa-xmark");
+                menuIcon.classList.add("fa-bars");
+            } else {
+                menuIcon.classList.remove("fa-bars");
+                menuIcon.classList.add("fa-xmark");
+            }
+        });
+
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                menuIcon.classList.remove("fa-xmark");
+                menuIcon.classList.add("fa-bars");
+            });
+        });
+
+        // Notificação Toast amigável
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById("toast-aviso");
+            const texto = document.getElementById("toast-mensagem");
+            texto.textContent = mensagem;
+            toast.classList.remove("hidden");
+
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 4000);
+        }
+
+        // Atualiza os chips de clique rápido conforme o aparelho/serviço escolhido
+        function atualizarSugestoesRapidas() {
+            const selectEspecifico = document.getElementById("tipo-especifico");
+            const containerSugestoes = document.getElementById("container-sugestoes");
+            const textareaDescricao = document.getElementById("cliente-descricao");
+            const valorAtual = selectEspecifico.value;
+
+            containerSugestoes.innerHTML = "";
+            const lista = sugestoesPorItem[valorAtual] || sugestoesPorItem["default_eletrica"];
+
+            lista.forEach(textoSugestao => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-electric-400 text-slate-700 hover:text-obsidian-950 border border-slate-200 transition-colors cursor-pointer";
+                btn.textContent = "+ " + textoSugestao;
+                btn.onclick = () => {
+                    const atual = textareaDescricao.value.trim();
+                    textareaDescricao.value = atual ? `${atual}; ${textoSugestao}` : textoSugestao;
+                    textareaDescricao.focus();
+                };
+                containerSugestoes.appendChild(btn);
+            });
+        }
+
+        // Alterna abas no formulário
+        function alternarCategoria(categoria) {
+            const tabEletro = document.getElementById("tab-eletro");
+            const tabEletrica = document.getElementById("tab-eletrica");
+            const inputCategoria = document.getElementById("categoria-selecionada");
+            const labelEspecifico = document.getElementById("label-especifico");
+            const selectEspecifico = document.getElementById("tipo-especifico");
+            const textareaDescricao = document.getElementById("cliente-descricao");
+
+            selectEspecifico.innerHTML = "";
+
+            if (categoria === "eletrodomesticos") {
+                inputCategoria.value = "Manutenção de Eletrodomésticos";
+                labelEspecifico.textContent = "2. Qual aparelho precisa de manutenção? (Atendimento exclusivo)";
+                textareaDescricao.placeholder = "Ex: O micro-ondas liga, mas não esquenta ou o ventilador está girando devagar...";
+
+                tabEletro.className = "flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-electric-400 bg-electric-400/20 text-obsidian-950 font-extrabold transition-all cursor-pointer";
+                tabEletrica.className = "flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold transition-all cursor-pointer";
+            } else {
+                inputCategoria.value = "Instalação Elétrica";
+                labelEspecifico.textContent = "2. Selecione o Serviço de Instalação Elétrica:";
+                textareaDescricao.placeholder = "Ex: Preciso instalar um ventilador de teto e uma tomada 20A exclusiva...";
+
+                tabEletrica.className = "flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-electric-400 bg-electric-400/20 text-obsidian-950 font-extrabold transition-all cursor-pointer";
+                tabEletro.className = "flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold transition-all cursor-pointer";
+            }
+
+            opcoesServicos[categoria].forEach(item => {
+                const option = document.createElement("option");
+                option.value = item;
+                option.textContent = item;
+                selectEspecifico.appendChild(option);
+            });
+
+            atualizarSugestoesRapidas();
+        }
+
+        // Acionado pelos botões principais (Hero e Serviços)
+        function selecionarServico(categoria) {
+            alternarCategoria(categoria);
+            const secaoOrcamento = document.getElementById("orcamento");
+            secaoOrcamento.scrollIntoView({ behavior: "smooth" });
+
+            setTimeout(() => {
+                document.getElementById("tipo-especifico").focus();
+            }, 600);
+        }
+
+        // Acionado pelos botões específicos de cada um dos 3 aparelhos
+        function selecionarAparelhoDireto(nomeAparelho) {
+            alternarCategoria("eletrodomesticos");
+            const selectEspecifico = document.getElementById("tipo-especifico");
+            selectEspecifico.value = nomeAparelho;
+            atualizarSugestoesRapidas();
+
+            const secaoOrcamento = document.getElementById("orcamento");
+            secaoOrcamento.scrollIntoView({ behavior: "smooth" });
+
+            setTimeout(() => {
+                document.getElementById("cliente-nome").focus();
+            }, 600);
+        }
+
+        // Inicializa o formulário
+        alternarCategoria("eletrodomesticos");
+
+        // Monta o texto formatado do orçamento
+        function gerarMensagemOrcamento() {
+            const categoria = document.getElementById("categoria-selecionada").value;
+            const especifico = document.getElementById("tipo-especifico").value;
+            const nome = document.getElementById("cliente-nome").value.trim();
+            const whatsapp = document.getElementById("cliente-whatsapp").value.trim();
+            const endereco = document.getElementById("cliente-endereco").value.trim();
+            const descricao = document.getElementById("cliente-descricao").value.trim();
+
+            return {
+                categoria,
+                especifico,
+                nome,
+                whatsapp,
+                endereco,
+                descricao,
+                textoPlano: `*ORÇAMENTO - ELETRO SHOCK ASSISTÊNCIA TÉCNICA*\n` +
+                            `• *Categoria:* ${categoria}\n` +
+                            `• *Equipamento / Serviço:* ${especifico}\n` +
+                            `• *Cliente:* ${nome}\n` +
+                            `• *WhatsApp:* ${whatsapp}\n` +
+                            `• *Bairro / Cidade:* ${endereco}\n` +
+                            `• *Relato:* ${descricao}`
+            };
+        }
+
+        // Gera resumo visual na tela
+        document.getElementById("form-orcamento").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const dados = gerarMensagemOrcamento();
+            const boxResultado = document.getElementById("resultado-orcamento");
+            const boxResumoTexto = document.getElementById("resumo-texto");
+            const linkWhatsAppResumo = document.getElementById("link-whatsapp-resumo");
+
+            boxResumoTexto.innerHTML = `
+                <p><strong class="text-obsidian-950">Categoria:</strong> ${dados.categoria}</p>
+                <p><strong class="text-obsidian-950">Equipamento / Serviço:</strong> ${dados.especifico}</p>
+                <p><strong class="text-obsidian-950">Nome:</strong> ${dados.nome}</p>
+                <p><strong class="text-obsidian-950">WhatsApp:</strong> ${dados.whatsapp}</p>
+                <p><strong class="text-obsidian-950">Localidade:</strong> ${dados.endereco}</p>
+                <p><strong class="text-obsidian-950">Detalhes:</strong> ${dados.descricao}</p>
+            `;
+
+            const urlWhats = `https://wa.me/${WHATSAPP_EMPRESA}?text=${encodeURIComponent(dados.textoPlano)}`;
+            linkWhatsAppResumo.href = urlWhats;
+
+            boxResultado.classList.remove("hidden");
+            boxResultado.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            mostrarToast("Resumo do orçamento gerado com sucesso!");
+        });
+
+        // Envia diretamente para o WhatsApp
+        function enviarDiretoWhatsApp() {
+            const form = document.getElementById("form-orcamento");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                mostrarToast("Preencha os campos obrigatórios antes de enviar.");
+                return;
+            }
+
+            const dados = gerarMensagemOrcamento();
+            const urlWhats = `https://wa.me/${WHATSAPP_EMPRESA}?text=${encodeURIComponent(dados.textoPlano)}`;
+            window.open(urlWhats, "_blank", "noopener,noreferrer");
+        }
+
+        // Copia o resumo para a área de transferência
+        function copiarResumo() {
+            const dados = gerarMensagemOrcamento();
+            const textareaTemp = document.createElement("textarea");
+            textareaTemp.value = dados.textoPlano.replace(/\*/g, "");
+            document.body.appendChild(textareaTemp);
+            textareaTemp.select();
+            document.execCommand("copy");
+            document.body.removeChild(textareaTemp);
+
+            const btnTexto = document.getElementById("btn-copiar-texto");
+            btnTexto.textContent = "Copiado!";
+            mostrarToast("Resumo copiado para a área de transferência!");
+
+            setTimeout(() => {
+                btnTexto.textContent = "Copiar Resumo";
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
